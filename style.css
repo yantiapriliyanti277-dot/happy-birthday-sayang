@@ -1,0 +1,231 @@
+/* Pengaturan Dasar & Palet Warna Biru Navy */
+:root {
+  --navy-dark: #070f2b;
+  --navy-mid: #1b1a55;
+  --navy-light: #535c91;
+  --accent-blue: #9290c3;
+  --text-light: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top right, var(--navy-mid), var(--navy-dark));
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efek Cahaya Aesthetic di Background */
+.glow-bg {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(83, 92, 145, 0.35);
+  filter: blur(100px);
+  border-radius: 50%;
+  top: 10%;
+  left: 15%;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Desain Kartu Glassmorphism */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(146, 144, 195, 0.15);
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(146, 144, 195, 0.3);
+  margin-bottom: 20px;
+}
+
+/* Bingkai Foto */
+.photo-frame {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--navy-mid));
+  box-shadow: 0 10px 25px rgba(7, 15, 43, 0.5);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Tipografi */
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.title span {
+  color: var(--accent-blue);
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+/* Tombol Navy Aesthetic */
+.btn-navy {
+  background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(7, 15, 43, 0.4);
+}
+
+.btn-navy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(146, 144, 195, 0.3);
+  background: linear-gradient(135deg, #646ea8, #24236b);
+}
+
+/* Kotak Input PIN */
+.pin-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(7, 15, 43, 0.65);
+  border-radius: 16px;
+  border: 1px solid rgba(146, 144, 195, 0.25);
+}
+
+.pin-title {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.pin-input {
+  width: 160px;
+  padding: 10px 14px;
+  font-size: 18px;
+  letter-spacing: 6px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--accent-blue);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  outline: none;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.pin-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 4px;
+}
+
+.btn-small {
+  padding: 10px 22px;
+  font-size: 13px;
+}
+
+.pin-feedback {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Kotak Surat Rahasia */
+.secret-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(7, 15, 43, 0.65);
+  border-radius: 16px;
+  border: 1px solid rgba(146, 144, 195, 0.25);
+  text-align: left;
+}
+
+.secret-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--accent-blue);
+  margin-bottom: 14px;
+}
+
+.secret-box p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.signature {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--accent-blue);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Animasi */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

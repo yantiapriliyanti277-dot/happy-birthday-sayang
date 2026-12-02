@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Sayang!</title>
+  <!-- Font Aesthetic dari Google Fonts -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="glow-bg"></div>
+
+  <main class="container">
+    <div class="card">
+      <div class="badge">✨ Special Day ✨</div>
+      
+      <!-- Foto Pertama -->
+      <div class="photo-frame">
+        <img src="img/say4.jpeg" alt="gantengku">
+      </div>
+
+      <h1 class="title">Happy Birthday,<br><span>sayang</span> 🎂</h1>
+      
+      <p class="subtitle">
+        Terima kasih sudah menjadi rumah paling nyaman dan alasan di balik senyumku setiap hari.
+      </p>
+
+      <!-- Tombol Awal -->
+      <button id="openBtn" class="btn-navy" onclick="tampilkanPin()">Buka Surat Kecil 💌</button>
+
+      <!-- Kotak Input PIN -->
+      <div id="pinBox" class="pin-box hidden">
+        <p class="pin-title">Masukkan 6 Digit PIN Rahasia 🔒</p>
+        <input type="password" id="pinInput" class="pin-input" maxlength="6" placeholder="••••••" inputmode="numeric">
+        <button class="btn-navy btn-small" onclick="cekPin()">Buka Kunci</button>
+        <p id="pinFeedback" class="pin-feedback"></p>
+      </div>
+
+      <!-- Pesan Rahasia (Muncul jika PIN benar) -->
+      <div id="secretMessage" class="secret-box hidden">
+        <h3>for you,</h3>
+        <!-- Foto Kedua -->
+        <div class="photo-frame">
+          <img src="img/say1.jpeg" alt="gantengku">
+        </div>
+        <p>
+          happy birthday, sayangku🤍<br><br>
+          selamat bertambah usia yaa. semoga di umur kamu yang sekarang, banyak hal baik datang ke hidup kamu. semoga selalu sehat, bahagia, dimudahkan segala urusannya, dilancarkan rezekinya, dan semua yang kamu harapkan bisa tercapai satu per satu.<br><br>
+          makasih udah hadir di hidup aku dan jadi bagian dari cerita aku sampai sekarang. aku bersyukur bisa kenal kamu dan punya kesempatan buat jalanin banyak hal bareng kamu. aku harap kamu selalu punya alasan buat tersenyum, bahkan di hari-hari yang nggak mudah. jangan terlalu keras sama diri sendiri yaa, kamu udah berusaha sejauh ini dan aku harap kamu selalu bangga sama diri kamu sendiri.<br><br>
+          semoga kita bisa terus bersama, saling ngerti, saling jaga, dan belajar jadi lebih baik untuk satu sama lain. aku nggak berharap semuanya selalu sempurna, aku cuma berharap kita tetap mau berusaha dan saling memilih meskipun keadaan kadang nggak mudah.<br><br>
+          once again, happy birthday, my favorite person. semoga bahagia selalu, semoga semua doa baik kamu segera terwujud, dan semoga aku masih bisa jadi bagian dari banyak hari bahagia kamu ke depannya. take care of yourself, love you always.
+        </p>
+        <span class="signature">— from your princess</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const PIN_BENAR = "160826";
+    let jumlahSalah = 0;
+
+    function tampilkanPin() {
+      document.getElementById('openBtn').style.display = 'none';
+      const pinBox = document.getElementById('pinBox');
+      pinBox.classList.remove('hidden');
+      pinBox.classList.add('fade-in');
+      document.getElementById('pinInput').focus();
+    }
+
+    function cekPin() {
+      const input = document.getElementById('pinInput').value;
+      const feedback = document.getElementById('pinFeedback');
+
+      if (input === PIN_BENAR) {
+        // Jika PIN benar
+        document.getElementById('pinBox').style.display = 'none';
+        const secretBox = document.getElementById('secretMessage');
+        secretBox.classList.remove('hidden');
+        secretBox.classList.add('fade-in');
+      } else {
+        // Jika PIN salah
+        jumlahSalah++;
+        document.getElementById('pinInput').value = '';
+        
+        if (jumlahSalah >= 2) {
+          feedback.innerHTML = 'Yah salah lagi! Nih aku kasih tau, PIN-nya: <strong>160826</strong> 😉';
+          feedback.style.color = '#93c5fd';
+        } else {
+          feedback.textContent = 'PIN salah! Coba tebak sekali lagi (Percobaan 1/2)';
+          feedback.style.color = '#fda4af';
+        }
+      }
+    }
+
+    // Bisa tekan Enter di keyboard untuk mengecek PIN
+    document.getElementById('pinInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        cekPin();
+      }
+    });
+  </script>
+</body>
+</html>
